@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero of Functions (ZOF) Solver</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        select, input, button {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results-section {
+            display: none;
+            background: #f0f7ff;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .results-section.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .result-title {
+            font-size: 1.3em;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .result-value {
+            color: #667eea;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85em;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .error {
+            background: #fff0f0;
+            color: #d32f2f;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #d32f2f;
+            margin-top: 20px;
+        }
+
+        .warning {
+            background: #fff8e1;
+            color: #f57c00;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #f57c00;
+            margin-top: 20px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            display: none;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .method-info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #1976d2;
+        }
+
+        .examples {
+            background: #fff9e6;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .examples strong {
+            color: #f57c00;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .form-section {
+                padding: 20px;
+            }
+
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔢 Zero of Functions Solver</h1>
+            <p>Advanced Numerical Methods for Root Finding</p>
+        </div>
+
+        <div class="content">
+            <div class="form-section">
+                <h2 style="margin-bottom: 20px; color: #667eea;">Configure Your Problem</h2>
+                
+                <div class="form-group">
+                    <label for="method">Select Numerical Method</label>
+                    <select id="method" onchange="updateInputFields()">
+                        <option value="">-- Choose a Method --</option>
+                        <option value="bisection">Bisection Method</option>
+                        <option value="regula_falsi">Regula Falsi (False Position)</option>
+                        <option value="secant">Secant Method</option>
+                        <option value="newton_raphson">Newton-Raphson Method</option>
+                        <option value="fixed_point">Fixed Point Iteration</option>
+                        <option value="modified_secant">Modified Secant Method</option>
+                    </select>
+                    <div id="method-info" class="method-info" style="display: none;"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="function">Enter Function</label>
+                    <input type="text" id="function" placeholder="e.g., x**3 - x - 2">
+                    <div class="examples">
+                        <strong>Examples:</strong> x**3 - x - 2, cos(x) - x, exp(x) - 3*x, x**2 - 4, sin(x)
+                    </div>
+                </div>
+
+                <div id="dynamic-inputs" class="input-grid">
+                    <!-- Dynamic inputs will be inserted here -->
+                </div>
+
+                <div class="input-grid">
+                    <div class="form-group">
+                        <label for="tolerance">Tolerance</label>
+                        <input type="text" id="tolerance" value="1e-6" placeholder="e.g., 1e-6">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="max_iterations">Maximum Iterations</label>
+                        <input type="number" id="max_iterations" value="100" min="1" max="1000">
+                    </div>
+                </div>
+
+                <button id="solveBtn" onclick="solve()">🚀 Solve</button>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p style="margin-top: 15px; color: #667eea; font-weight: 600;">Computing...</p>
+            </div>
+
+            <div class="results-section" id="results">
+                <!-- Results will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const methodInfo = {
+            'bisection': 'Bisection method requires two initial points [a, b] where f(a) and f(b) have opposite signs. It repeatedly bisects the interval and selects the subinterval where the sign change occurs.',
+            'regula_falsi': 'Regula Falsi (False Position) is similar to bisection but uses linear interpolation to find the next approximation instead of simple midpoint.',
+            'secant': 'Secant method requires two initial guesses and uses a secant line to approximate the root. It does not require derivative calculation.',
+            'newton_raphson': 'Newton-Raphson method requires one initial guess and uses the tangent line (derivative) to find the next approximation. Fast convergence but requires derivative.',
+            'fixed_point': 'Fixed Point Iteration solves x = g(x). You must rearrange f(x) = 0 into the form x = g(x). For example, x² - 2 = 0 becomes x = sqrt(2) or x = (x + 2/x)/2.',
+            'modified_secant': 'Modified Secant method uses a small perturbation (delta) instead of requiring two initial points. It approximates the derivative numerically.'
+        };
+
+        function updateInputFields() {
+            const method = document.getElementById('method').value;
+            const dynamicInputs = document.getElementById('dynamic-inputs');
+            const methodInfoDiv = document.getElementById('method-info');
+            
+            if (!method) {
+                dynamicInputs.innerHTML = '';
+                methodInfoDiv.style.display = 'none';
+                return;
+            }
+
+            methodInfoDiv.textContent = methodInfo[method];
+            methodInfoDiv.style.display = 'block';
+
+            let html = '';
+
+            if (method === 'bisection' || method === 'regula_falsi') {
+                html = `
+                    <div class="form-group">
+                        <label for="a">Lower Bound (a)</label>
+                        <input type="number" id="a" step="any" placeholder="e.g., 1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="b">Upper Bound (b)</label>
+                        <input type="number" id="b" step="any" placeholder="e.g., 2" required>
+                    </div>
+                `;
+            } else if (method === 'secant') {
+                html = `
+                    <div class="form-group">
+                        <label for="x0">First Initial Guess (x₀)</label>
+                        <input type="number" id="x0" step="any" placeholder="e.g., 1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="x1">Second Initial Guess (x₁)</label>
+                        <input type="number" id="x1" step="any" placeholder="e.g., 2" required>
+                    </div>
+                `;
+            } else if (method === 'newton_raphson' || method === 'fixed_point') {
+                html = `
+                    <div class="form-group">
+                        <label for="x0">Initial Guess (x₀)</label>
+                        <input type="number" id="x0" step="any" placeholder="e.g., 1.5" required>
+                    </div>
+                `;
+            } else if (method === 'modified_secant') {
+                html = `
+                    <div class="form-group">
+                        <label for="x0">Initial Guess (x₀)</label>
+                        <input type="number" id="x0" step="any" placeholder="e.g., 1.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="delta">Perturbation (δ)</label>
+                        <input type="number" id="delta" step="any" value="0.01" placeholder="e.g., 0.01">
+                    </div>
+                `;
+            }
+
+            dynamicInputs.innerHTML = html;
+        }
+
+        async function solve() {
+            const method = document.getElementById('method').value;
+            const func = document.getElementById('function').value;
+            const tolerance = document.getElementById('tolerance').value;
+            const maxIterations = document.getElementById('max_iterations').value;
+
+            if (!method || !func) {
+                alert('Please select a method and enter a function.');
+                return;
+            }
+
+            const data = {
+                method: method,
+                function: func,
+                tolerance: parseFloat(tolerance),
+                max_iterations: parseInt(maxIterations)
+            };
+
+            // Add method-specific parameters
+            if (method === 'bisection' || method === 'regula_falsi') {
+                data.a = parseFloat(document.getElementById('a').value);
+                data.b = parseFloat(document.getElementById('b').value);
+            } else if (method === 'secant') {
+                data.x0 = parseFloat(document.getElementById('x0').value);
+                data.x1 = parseFloat(document.getElementById('x1').value);
+            } else if (method === 'newton_raphson' || method === 'fixed_point') {
+                data.x0 = parseFloat(document.getElementById('x0').value);
+            } else if (method === 'modified_secant') {
+                data.x0 = parseFloat(document.getElementById('x0').value);
+                data.delta = parseFloat(document.getElementById('delta').value);
+            }
+
+            // Show loading
+            document.getElementById('loading').classList.add('show');
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('solveBtn').disabled = true;
+
+            try {
+                const response = await fetch('/solve', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                // Hide loading
+                document.getElementById('loading').classList.remove('show');
+                document.getElementById('solveBtn').disabled = false;
+
+                if (result.error) {
+                    displayError(result.error);
+                } else {
+                    displayResults(result);
+                }
+            } catch (error) {
+                document.getElementById('loading').classList.remove('show');
+                document.getElementById('solveBtn').disabled = false;
+                displayError('Network error: ' + error.message);
+            }
+        }
+
+        function displayError(message) {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = `<div class="error"><strong>Error:</strong> ${message}</div>`;
+            resultsDiv.classList.add('show');
+        }
+
+        function displayResults(result) {
+            const resultsDiv = document.getElementById('results');
+            
+            let html = '<div class="result-card">';
+            html += '<div class="result-title">📊 Final Results</div>';
+            html += `<div class="result-item"><span class="result-label">Root:</span><span class="result-value">${result.root}</span></div>`;
+            
+            if (result.f_root !== undefined) {
+                html += `<div class="result-item"><span class="result-label">f(root):</span><span class="result-value">${result.f_root}</span></div>`;
+            }
+            
+            html += `<div class="result-item"><span class="result-label">Error:</span><span class="result-value">${result.error}</span></div>`;
+            html += `<div class="result-item"><span class="result-label">Iterations:</span><span class="result-value">${result.iterations}</span></div>`;
+            html += '</div>';
+
+            if (result.warning) {
+                html += `<div class="warning"><strong>⚠️ Warning:</strong> ${result.warning}</div>`;
+            }
+
+            // Display iteration table
+            if (result.iteration_data && result.iteration_data.length > 0) {
+                html += '<div class="result-card">';
+                html += '<div class="result-title">📈 Iteration Details</div>';
+                html += '<div class="table-container"><table>';
+                
+                // Table header
+                html += '<thead><tr>';
+                const headers = Object.keys(result.iteration_data[0]);
+                headers.forEach(header => {
+                    html += `<th>${header}</th>`;
+                });
+                html += '</tr></thead>';
+
+                // Table body
+                html += '<tbody>';
+                result.iteration_data.forEach(row => {
+                    html += '<tr>';
+                    headers.forEach(header => {
+                        html += `<td>${row[header]}</td>`;
+                    });
+                    html += '</tr>';
+                });
+                html += '</tbody>';
+
+                html += '</table></div>';
+                html += '</div>';
+            }
+
+            resultsDiv.innerHTML = html;
+            resultsDiv.classList.add('show');
+        }
+    </script>
+</body>
+</html>
+

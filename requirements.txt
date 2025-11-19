@@ -1,0 +1,6 @@
+Flask
+numpy
+sympy
+Werkzeug
+gunicorn
+

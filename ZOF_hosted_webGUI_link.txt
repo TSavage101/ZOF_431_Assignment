@@ -1,0 +1,69 @@
+===============================================
+ZERO OF FUNCTIONS (ZOF) SOLVER
+Web GUI Deployment Information
+===============================================
+
+Name: [Your Full Name Here]
+Matric Number: [Your Matriculation Number]
+
+Live URL: [Your deployed application URL]
+Example: https://zof-solver.onrender.com or https://yourusername.pythonanywhere.com
+
+GitHub Repository: [Your GitHub repository URL]
+Example: https://github.com/yourusername/ZOF_Project
+
+===============================================
+Deployment Instructions:
+===============================================
+
+OPTION 1 - Render.com (Recommended):
+1. Push your project to GitHub
+2. Go to https://render.com and sign up/login
+3. Click "New +" and select "Web Service"
+4. Connect your GitHub repository
+5. Use these settings:
+   - Build Command: pip install -r requirements.txt
+   - Start Command: gunicorn app:app
+   - Add gunicorn==21.2.0 to requirements.txt
+6. Click "Create Web Service"
+7. Wait for deployment (5-10 minutes)
+8. Copy the provided URL
+
+OPTION 2 - PythonAnywhere.com:
+1. Sign up at https://www.pythonanywhere.com
+2. Go to "Web" tab and "Add a new web app"
+3. Choose Flask and Python 3.10
+4. Upload your files or clone from GitHub
+5. Configure WSGI file to point to app.py
+6. Install requirements: pip install -r requirements.txt
+7. Reload web app
+8. Your URL: https://yourusername.pythonanywhere.com
+
+OPTION 3 - Streamlit Cloud (if using Streamlit):
+1. Convert to Streamlit app
+2. Push to GitHub
+3. Go to https://streamlit.io/cloud
+4. Deploy from GitHub
+5. Get your URL: https://yourapp.streamlit.app
+
+===============================================
+Testing Your Deployment:
+===============================================
+1. Open the live URL in your browser
+2. Select a numerical method (e.g., Bisection)
+3. Enter a function (e.g., x**3 - x - 2)
+4. Provide required parameters (e.g., a=1, b=2)
+5. Click "Solve" and verify results appear
+6. Test all 6 methods to ensure they work
+
+===============================================
+Notes:
+===============================================
+- Make sure all files are uploaded to GitHub
+- Ensure requirements.txt is complete
+- Test locally before deploying: python app.py
+- Keep this file updated with actual URLs
+- Submit this file with your project
+
+===============================================
+
