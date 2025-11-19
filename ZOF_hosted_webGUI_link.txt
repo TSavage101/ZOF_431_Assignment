@@ -3,14 +3,12 @@ ZERO OF FUNCTIONS (ZOF) SOLVER
 Web GUI Deployment Information
 ===============================================
 
-Name: [Your Full Name Here]
-Matric Number: [Your Matriculation Number]
+Name: Bayode Iretomiwa Emmanuel
+Matric Number: 22CG031841
 
-Live URL: [Your deployed application URL]
-Example: https://zof-solver.onrender.com or https://yourusername.pythonanywhere.com
+Live URL: https://zof-431-assignment.onrender.com
 
-GitHub Repository: [Your GitHub repository URL]
-Example: https://github.com/yourusername/ZOF_Project
+GitHub Repository: https://github.com/TSavage101/ZOF_431_Assignment.git
 
 ===============================================
 Deployment Instructions:
